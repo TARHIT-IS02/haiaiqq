@@ -1,3 +1,11 @@
+## Round 46 — GitHub Actions `:app:compileDebugKotlin` Build Fix
+- **`MirrorAndVectorPaintEngine.kt` (`createMirroredCopy`, `mirrorShapeAcrossAxis`):**
+  - Removed invalid `flipH = !layer.flipH` parameter (`ShapeLayer` has no `flipH` property).
+  - Updated `mirrorShapeAcrossAxis` so custom vector shapes (`customVectorPath != null`) are geometrically mirrored horizontally via `mirrorPathHorizontally` + `VectorBooleanEngine.serializeWorldPathToShapeLayer` (falling back to `createMirroredCopy` for primitive/symmetric shapes).
+- **`MirrorAndPaintTools.kt` (line 238):**
+  - Fixed `Argument type mismatch` on `ab.width.coerceAtLeast(10f)` → `ab.width.coerceAtLeast(10)` (`ab.width` is `Int`).
+- **Verification:** Re-checked all Kotlin files for brace/paren/bracket balance (`0` unbalanced), XML validity (`0` errors), and `R.drawable.*` resolution (`0` missing).
+
 ## Round 45 — Split Into Grid, Logo Grid Lines, Clipping Mask & Merge Down
 - **Split Into Grid (`shape_split_grid`)** — exact Adobe Illustrator `Object → Path → Split Into Grid...` workflow (matching reference video `369743.mp4`):
   - New files: `engine/vector/SplitGridEngine.kt`, `ui/tools/vector/SplitGridTool.kt`, `res/drawable/ic_split_grid.xml`.

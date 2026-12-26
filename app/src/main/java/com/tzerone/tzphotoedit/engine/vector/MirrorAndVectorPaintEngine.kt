@@ -39,8 +39,7 @@ object MirrorAndVectorPaintEngine {
             id = id,
             name = name,
             x = mirroredX,
-            rotation = mirroredRotation,
-            flipH = !layer.flipH
+            rotation = mirroredRotation
         )
     }
 
@@ -94,7 +93,19 @@ object MirrorAndVectorPaintEngine {
                 }
             }
         }
-        val copyLayer = createMirroredCopy(
+        val mirroredCustom = if (shape.customVectorPath != null) {
+            val origWorld = VectorBooleanEngine.extractWorldVectorPath(context, shape)
+            if (!origWorld.isEmpty) {
+                val mirrorWorld = mirrorPathHorizontally(origWorld, axisX)
+                VectorBooleanEngine.serializeWorldPathToShapeLayer(
+                    worldPath = mirrorWorld,
+                    templateLayer = shape,
+                    id = "shp_mir_${stamp}_$seq",
+                    name = "${shape.name} (Mirror)"
+                )
+            } else null
+        } else null
+        val copyLayer = mirroredCustom ?: createMirroredCopy(
             layer = shape,
             axisX = axisX,
             id = "shp_mir_${stamp}_$seq",

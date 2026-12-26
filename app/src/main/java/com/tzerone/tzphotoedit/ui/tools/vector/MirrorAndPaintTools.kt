@@ -235,7 +235,7 @@ internal fun ToolPanelHost.populateMirrorTool(
         }
 
         val abMin = ab.x.toInt()
-        val abMax = (ab.x + ab.width.coerceAtLeast(10f)).toInt()
+        val abMax = (ab.x + ab.width.coerceAtLeast(10)).toInt()
         addTzPhotoEditSlider(
             parent = left,
             label = "Axis X",
