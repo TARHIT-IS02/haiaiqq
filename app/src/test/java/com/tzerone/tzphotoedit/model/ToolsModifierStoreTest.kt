@@ -25,7 +25,7 @@ class ToolsModifierStoreTest {
                 "stroke", "shadow", "Realistic Shadow", "inner shadow", "emboss", "reflection",
                 "shining", "glow", "relight", "blend",
                 "mask", "perspective", "3d rotate", "3d text", "3d shadow",
-                "pathfinder", "shape builder", "split grid", "logo grid", "path", "to shape", "to image"
+                "pathfinder", "shape builder", "split grid", "Mirror Tool", "logo grid", "path", "to shape", "to image"
             ),
             ToolsModifierStore.defaultToolsFor(ToolArea.TEXT_SELECTED).map { it.label }
         )
@@ -50,7 +50,7 @@ class ToolsModifierStoreTest {
         )
 
         assertEquals(
-            listOf("styles", "shapes", "shaper", "image trace", "input svg", "import files", "paste svg", "bezier", "arrow"),
+            listOf("styles", "shapes", "shaper", "Mirror Tool", "Paint", "Eraser", "image trace", "input svg", "import files", "paste svg", "bezier", "arrow"),
             ToolsModifierStore.defaultToolsFor(ToolArea.SHAPES_EMPTY).map { it.label }
         )
 

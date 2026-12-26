@@ -1,3 +1,10 @@
+## Round 47 — Unit Test Sync (`ToolsModifierStoreTest`)
+- Updated `ToolsModifierStoreTest.kt` (`partA_exactCanonicalToolOrders_matchSpecification`) to match the canonical tool lists in `ToolsModifierStore.kt`:
+  - `TEXT_SELECTED`: added `"Mirror Tool"` between `"split grid"` and `"logo grid"`.
+  - `SHAPES_EMPTY`: added `"Mirror Tool"`, `"Paint"`, and `"Eraser"` between `"shaper"` and `"image trace"`.
+- Verified programmatically that all 8 `ToolArea` canonical label lists match 1:1 between `ToolsModifierStore.kt` and `ToolsModifierStoreTest.kt`.
+- Previous `job-logs (7).txt` confirmed `:app:compileDebugKotlin`, `:app:compileDebugJavaWithJavac`, and `:app:compileDebugUnitTestKotlin` all succeeded with 248/249 tests passing.
+
 ## Round 46 — GitHub Actions `:app:compileDebugKotlin` Build Fix
 - **`MirrorAndVectorPaintEngine.kt` (`createMirroredCopy`, `mirrorShapeAcrossAxis`):**
   - Removed invalid `flipH = !layer.flipH` parameter (`ShapeLayer` has no `flipH` property).
